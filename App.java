@@ -12,7 +12,7 @@ import java.util.regex.Pattern;
 
 public class App {
 
-    // Un punct de date: prețul + momentul la care l-am citit
+    
     static final class DataPoint {
         final double price;
         final Instant timestamp;
@@ -34,11 +34,11 @@ public class App {
             .connectTimeout(Duration.ofSeconds(10))
             .build();
 
-    // Extrage numărul din {"price":"420.15000"}
+    
     private static final Pattern PRICE_PATTERN =
             Pattern.compile("\"price\"\\s*:\\s*\"([0-9.]+)\"");
 
-    // Trimite cererea către Twelve Data și returnează prețul
+    
     private static double fetchPrice(String apiKey) throws IOException, InterruptedException {
         String url = "https://api.twelvedata.com/price?symbol=DIA&apikey=" + apiKey;
 
